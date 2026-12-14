@@ -247,7 +247,12 @@ mod tests {
     #[tokio::test]
     async fn a_sqlite_file_keeps_the_contract() {
         let directory = tempfile::tempdir().expect("directory");
-        let path = directory.path().join("a 100% odd? name.sqlite3");
+        let name = if cfg!(windows) {
+            "a 100% odd# name.sqlite3"
+        } else {
+            "a 100% odd#? name.sqlite3"
+        };
+        let path = directory.path().join(name);
         check(Database::file(&path).await.expect("open")).await;
         assert!(path.exists());
     }
