@@ -44,7 +44,11 @@ Every page of a plugin can look like the portal around it. Load this first in it
 <script src="./open-home.js"></script>
 ```
 
-`view::files` serves it. It sets the light or dark mode, the colours of the theme as `--ink`, `--paper`, `--tile`, `--side`, `--menu`, `--accent`, `--signal`, `--danger`, `--active` and `--energy`, and the `lang` of the page, before anything is drawn. `window.openHome` holds the same with `mode` and `language`, and the event `open-home` on the window tells of a change. Outside the portal it does nothing, so a page keeps its own values for a standalone app.
+`view::files` serves it. It sets the light or dark mode, the colours of the theme as `--ink`, `--paper`, `--tile`, `--side`, `--menu`, `--accent`, `--signal`, `--danger`, `--active` and `--energy`, and the `lang` of the page, before anything is drawn. `window.openHome` holds the same with `mode`, `language` and `degrees`, which is `celsius` or `fahrenheit`, and the event `open-home` on the window tells of a change. Outside the portal it does nothing, so a page keeps its own values for a standalone app.
+
+A tap on a widget opens its thing. One that is `interactive` gets the taps itself, and asks for the same with `window.parent.postMessage({ openHome: 1, open: true }, "*")`. The portal listens right after a touch and at no other time.
+
+Send a temperature as it was measured, with the unit `°C` or `°F`. The portal shows it in the degrees of each person, and a page of yours does the same with `window.openHome.degrees`.
 
 Titles and states are in English. To translate them, put a file for each language beside the page, such as `languages/pl.json`, with the English text as the key. The portal reads it for the things of the plugin, and the page can use the same file:
 
