@@ -34,7 +34,27 @@ The portal makes widgets for a dashboard from the properties and actions of a th
 
 - An action with an `input` can be a button with the answer filled in, such as "Clean the kitchen". `Schema::named_choice` gives the values names.
 - `Thing::widgets` adds small pages of the plugin's own, such as a map. Each has its sizes, and a schema of what a person can choose.
-- A page of a widget gets `config` and `size` in its query. Its background is transparent, and it follows the light or dark theme of the portal by itself.
+- A page of a widget gets `config` and `size` in its query. Its background is transparent.
+
+### Look and language
+
+Every page of a plugin can look like the portal around it. Load this first in its head, as a plain script:
+
+```html
+<script src="./open-home.js"></script>
+```
+
+`view::files` serves it. It sets the light or dark mode, the colours of the theme as `--ink`, `--paper`, `--tile`, `--side`, `--menu`, `--accent`, `--signal`, `--danger`, `--active` and `--energy`, and the `lang` of the page, before anything is drawn. `window.openHome` holds the same with `mode` and `language`, and the event `open-home` on the window tells of a change. Outside the portal it does nothing, so a page keeps its own values for a standalone app.
+
+Titles and states are in English. To translate them, put a file for each language beside the page, such as `languages/pl.json`, with the English text as the key. The portal reads it for the things of the plugin, and the page can use the same file:
+
+```json
+{ "Clean a room": "Posprzątaj pokój", "Charging": "Ładuje się" }
+```
+
+### Icon
+
+An `icon.svg` beside the page is the icon of the plugin in the portal. It is drawn 22 pixels wide.
 
 ## One app, two hosts
 
@@ -42,7 +62,7 @@ Keep the use cases of the app behind ports and store through the `Documents` tra
 
 ## The package
 
-A release of the repository carries one file for each system, `<name>-open-home-linux-x86_64.tar.gz` and `<name>-open-home-linux-aarch64.tar.gz`, with a checksum by GitHub or in `SHA256SUMS`. Inside are the program, the files of the view and `open-home.json`:
+A release of the repository carries one file for each system, `<name>-open-home-linux-x86_64.tar.gz` and `<name>-open-home-linux-aarch64.tar.gz`, and for small machines `arm` and `riscv64`, with a checksum by GitHub or in `SHA256SUMS`. Inside are the program, the files of the view and `open-home.json`:
 
 ```json
 {
@@ -58,6 +78,8 @@ A release of the repository carries one file for each system, `<name>-open-home-
   "metrics": ["robots"]
 }
 ```
+
+Open Home also runs without Docker, on systems as old as Debian 12. Build the program on one, such as in the image `rust:slim-bookworm`, or it asks for a newer C library than the machine has.
 
 `openHome` is the oldest version of the portal it works with, and can be left out. `view` says that the plugin has a page of its own. `uses` asks for things of other plugins, and an administrator answers when installing. `metrics` names the plugin's own numbers.
 

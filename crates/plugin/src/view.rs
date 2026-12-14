@@ -7,17 +7,30 @@ use std::path::Path;
 
 use axum::Router;
 use axum::extract::FromRequestParts;
-use axum::http::StatusCode;
 use axum::http::request::Parts;
+use axum::http::{StatusCode, header};
 use axum::response::{IntoResponse, Response};
+use axum::routing::get;
 use open_home_protocol::{Caller, Failure, FailureCode};
 use tower_http::services::ServeDir;
 
 pub use axum;
 
+const LOOK: &str = include_str!("open-home.js");
+
 /// Serves the files of a built interface, with `index.html` at the root.
+///
+/// It also has `open-home.js`. A page that loads it first, as a plain script in its head, looks like
+/// the portal from the first moment and changes with it.
 pub fn files(directory: impl AsRef<Path>) -> Router {
-    Router::new().fallback_service(ServeDir::new(directory))
+    Router::new()
+        .route("/open-home.js", get(look))
+        .fallback_service(ServeDir::new(directory))
+}
+
+async fn look() -> impl IntoResponse {
+    let kind = (header::CONTENT_TYPE, "text/javascript; charset=utf-8");
+    ([kind, (header::CACHE_CONTROL, "no-cache")], LOOK)
 }
 
 /// The person behind a request. Without the header of the portal there is no answer.
@@ -66,11 +79,22 @@ impl IntoResponse for Problem {
 mod tests {
     use axum::body::Body;
     use axum::http::Request;
-    use axum::routing::get;
     use open_home_protocol::Level;
     use tower::ServiceExt;
 
     use super::*;
+
+    #[tokio::test]
+    async fn the_look_of_the_portal_comes_with_the_files() {
+        let request = Request::get("/open-home.js").body(Body::empty());
+        let answer = files("nowhere")
+            .oneshot(request.expect("request"))
+            .await
+            .expect("answer");
+        assert_eq!(answer.status(), StatusCode::OK);
+        let kind = &answer.headers()[header::CONTENT_TYPE];
+        assert!(kind.to_str().expect("text").starts_with("text/javascript"));
+    }
 
     #[tokio::test]
     async fn nobody_is_served_without_a_name() {

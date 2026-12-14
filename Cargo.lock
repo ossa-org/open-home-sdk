@@ -951,7 +951,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "open-home-documents"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "jiff",
@@ -968,7 +968,7 @@ dependencies = [
 
 [[package]]
 name = "open-home-plugin"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -987,7 +987,7 @@ dependencies = [
 
 [[package]]
 name = "open-home-protocol"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
