@@ -54,7 +54,7 @@ Titles and states are in English. To translate them, put a file for each languag
 
 ### Icon
 
-An `icon.svg` beside the page is the icon of the plugin in the portal. It is drawn 22 pixels wide.
+An `icon.svg` beside the page is the icon of the plugin in the portal. Draw one shape on a transparent ground, in any colour. The portal uses only the shape, and gives it the colour of the words beside it, so it fits every theme. It is 18 pixels wide, so leave out fine detail. A filled ground would show as a square.
 
 ## One app, two hosts
 
