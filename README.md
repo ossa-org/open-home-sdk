@@ -18,6 +18,8 @@ A plugin is a program that says which things it has and does what it is asked. [
 
 Access, metrics, logs, traces and backups come from the portal. A plugin adds nothing for them.
 
+A plugin runs on Linux, so `open-home-plugin` builds on Linux and macOS only. The other two crates also build on Windows, for a standalone app.
+
 `FakeHome` in the feature `testing` stands in for the portal, so a plugin is tested without one.
 
 ### Words
