@@ -1,0 +1,4 @@
+* text=auto eol=lf
+THIRD-PARTY-LICENSES.txt linguist-generated
+Cargo.lock linguist-generated
+pnpm-lock.yaml linguist-generated

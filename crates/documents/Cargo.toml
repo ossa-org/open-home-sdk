@@ -1,0 +1,31 @@
+[package]
+name = "open-home-documents"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+postgres = ["sqlx/postgres", "sqlx/tls-rustls-ring-native-roots"]
+contract = []
+
+[dependencies]
+open-home-protocol.workspace = true
+async-trait.workspace = true
+jiff = "1"
+percent-encoding = "2"
+serde.workspace = true
+serde_json.workspace = true
+sqlx = { version = "0.9", default-features = false, features = ["any", "runtime-tokio", "sqlite"] }
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+
+[lints]
+workspace = true

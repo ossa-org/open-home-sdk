@@ -1,0 +1,33 @@
+[package]
+name = "open-home-plugin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+testing = []
+
+[dependencies]
+open-home-protocol.workspace = true
+open-home-documents.workspace = true
+async-trait.workspace = true
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower-http = { version = "0.7", features = ["fs"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+open-home-plugin = { path = ".", features = ["testing"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "test-util"] }
+open-home-documents = { workspace = true, features = ["contract"] }
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,15 @@
+/target/
+/data/
+node_modules/
+dist/
+*.tsbuildinfo
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea/
+.vscode/
+.harness/
